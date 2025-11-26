@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <img src="/ponto_linha/public/assets/img/ponto_linha_logo.png" alt="Logo">
+        <h1>Ponto&Linha</h1>
+    </header>
+
+    <main>
+        <h2>Cadastro</h2>
+        <form action="../src/controllers/register_controller.php" method="post">
+            <label>Nome: </label>
+            <input type="text" name="name" required> <br>
+
+            <label>Email: </label>
+            <input type="email" name="email" required> <br>
+
+            <label>Senha: </label>
+            <input type="password" name="password" required> <br>
+
+            <label>Confirmar senha: </label>
+            <input type="password" name="password_confirm" required> <br>
+
+            <button type="submit">Criar conta</button>
+        </form>
+        
+        <a href="login.html">Já possuo uma conta</a>
+    </main>
+
+    <footer>
+        <p>Seu crochê, com mais cálculo, carinho e confiança!</p>
+        <p>&copy; Ponto&Linha</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/* ===========================
+   RESET / BASE
+   =========================== */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #fceaf4;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* Para manter footer preso ao rodapé */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===========================
+   HEADER
+   =========================== */
+
+header {
+  background: #038554;
+  color: #ff69b4;
+  padding: 1rem 2rem;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header img {
+  position: absolute;
+  left: 1rem;
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* ===========================
+   NAV
+   =========================== */
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.6rem;
+  background: #0e915f;
+}
+
+nav a {
+  color: #ffd4ed;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.35rem;
+  transition: 0.15s ease;
+}
+
+nav a:hover {
+  color: #ffa8d9;
+  transform: translateY(-1px);
+}
+
+nav a.active {
+  border-bottom: 3px solid #68ddbd;
+  color: #68ddbd;
+}
+
+/* ===========================
+   MAIN PADRÃO
+   =========================== */
+
+main:not(.auth-wrapper) {
+  max-width: 980px;
+  margin: 1.75rem auto;
+  background: #ffffff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   FORMULÁRIOS
+   =========================== */
+
+label {
+  display: inline-block;
+  margin: 0.45rem 0 0.15rem;
+  font-weight: 600;
+  color: #666666;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #666666;
+  border-radius: 8px;
+  background: #e7e7e7;
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus {
+  border-color: #666666;
+}
+
+/* ===========================
+   BOTÕES
+   =========================== */
+
+button, .btn {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #ff69b4;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.98;
+}
+
+/* botão excluir */
+.btn-delete,
+button[style*="background:red"] {
+  background: #ff69b4 !important;
+  color: #ffffff !important;
+}
+
+/* ===========================
+   TABELAS
+   =========================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+table th, table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #8c8c8c;
+}
+
+table th {
+  background: #ffd9ee;
+  font-weight: 700;
+}
+
+/* ===========================
+   POPUP
+   =========================== */
+
+dialog {
+  border: none;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* ===========================
+   CONFIGURAÇÕES
+   =========================== */
+
+section form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.5rem 0;
+}
+
+.btn-danger-account {
+  background: #ff69b4;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* ===========================
+   LOGIN & REGISTER
+   =========================== */
+
+/* O main ocupa a tela inteira */
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Caixa central */
+.auth-box {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 14px;
+  animation: fadeIn 0.8s ease both;
+}
+
+.auth-box h2 {
+  margin-top: 0;
+  text-align: left;
+}
+
+.auth-box form {
+  margin: 0;
+}
+
+.auth-box a {
+  margin-top: 0.7rem;
+  display: inline-block;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+
+footer {
+  background: #038554;
+  color: #ffffff;
+  text-align: center;
+  padding: 0.3rem 0.5rem; /* menor */
+  margin-top: 1.25rem;
+  font-size: 0.9rem; /* opcional: texto um pouco menor */
+}
+
+/* ===========================
+   RESPONSIVO
+   =========================== */
+
+@media (max-width: 720px) {
+  main:not(.auth-wrapper) {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .auth-box {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  header img {
+    height: 100px;
+    width: 100px;
+  }
+
+  table th, table td {
+    font-size: 0.88rem;
+    padding: 0.5rem;
+  }
+}
